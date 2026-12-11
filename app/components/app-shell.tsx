@@ -21,7 +21,9 @@ import {
 import { CHAIN_LIST, shortenAddress } from '@/lib/chains';
 import type { ChainFilter, CurrencyCode } from '@/lib/types';
 import { usePortfolio } from '@/app/context/portfolio-context';
+import { useAccount } from 'wagmi';
 import { WalletModal } from './wallet-modal';
+import { ConnectWalletPrompt } from './connect-wallet-prompt';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Overview', icon: LayoutDashboard },
@@ -44,9 +46,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     settings,
     updateSettings,
     portfolioError,
+    hydrated,
   } = usePortfolio();
 
   const [walletModalOpen, setWalletModalOpen] = useState(false);
+  const { status: accountStatus } = useAccount();
+  // Wait for saved state and wagmi's auto-reconnect before prompting, so a
+  // returning user with a connected wallet never sees the popup flash.
+  // Once cancelled (or acted on), the prompt stays closed until the next page load.
+  const [connectPromptDismissed, setConnectPromptDismissed] = useState(false);
+  const showConnectPrompt =
+    hydrated &&
+    mode === 'demo' &&
+    accountStatus === 'disconnected' &&
+    !walletModalOpen &&
+    !connectPromptDismissed;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -333,6 +347,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <WalletModal open={walletModalOpen} onOpenChange={setWalletModalOpen} />
+      <ConnectWalletPrompt
+        open={showConnectPrompt}
+        onConnect={() => {
+          setConnectPromptDismissed(true);
+          setWalletModalOpen(true);
+        }}
+        onCancel={() => setConnectPromptDismissed(true)}
+      />
     </div>
   );
 }

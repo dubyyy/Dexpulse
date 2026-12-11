@@ -36,6 +36,7 @@ export default function OverviewPage() {
     settings,
     isLoadingPortfolio,
     mask,
+    hideValues,
   } = usePortfolio();
 
   const ethPrice = useMemo(() => {
@@ -157,11 +158,14 @@ export default function OverviewPage() {
             <Layers className="w-4 h-4 text-indigo-400" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-white">
-            {filteredStats.tokenCount}
+            {mask(String(filteredStats.tokenCount))}
           </div>
           <div className="mt-2 text-xs text-slate-400">
-            Across {portfolio.chainBreakdown.length || 1} active{' '}
-            {portfolio.chainBreakdown.length === 1 ? 'network' : 'networks'}
+            {hideValues
+              ? 'Connect a wallet to see your assets'
+              : `Across ${portfolio.chainBreakdown.length || 1} active ${
+                  portfolio.chainBreakdown.length === 1 ? 'network' : 'networks'
+                }`}
           </div>
         </div>
 

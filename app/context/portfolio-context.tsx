@@ -36,6 +36,8 @@ interface PortfolioContextValue {
   mode: WalletMode;
   /** True until a wallet is connected or watched: holdings values are hidden. */
   hideValues: boolean;
+  /** True once saved preferences have been read from localStorage. */
+  hydrated: boolean;
   /** Returns the formatted value, or the mask while hideValues is true. */
   mask: (formatted: string) => string;
   activeAddress: string;
@@ -364,6 +366,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const value: PortfolioContextValue = {
     mode,
     hideValues,
+    hydrated,
     mask,
     activeAddress,
     connectedAddress,
