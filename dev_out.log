@@ -1,0 +1,56 @@
+
+> dex-portfolio-tracker-plan@0.1.0 dev
+> next dev --turbopack
+
+   ▲ Next.js 15.3.2 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://172.31.128.1:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 3s
+ ○ Compiling /_not-found/page ...
+ POST /api/transactions 200 in 31548ms
+ POST /api/portfolio 200 in 34746ms
+ ✓ Compiled /_not-found/page in 92.2s
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 2.6s
+ GET / 200 in 3291ms
+ GET /static/chunks/155-9a1aacf241e52bda.js 404 in 786ms
+ GET /static/chunks/617-d7ff0fbe11f30508.js 404 in 823ms
+ GET /static/chunks/596-57226d937b7e876a.js 404 in 886ms
+ GET /static/chunks/111-f9130f2f4d59c662.js 404 in 923ms
+ GET /static/chunks/814-39fa570c4d3cfee2.js 404 in 915ms
+ GET /static/chunks/650-521ea7322c8226ae.js 404 in 898ms
+ GET /static/chunks/app/layout-37aaaa13535613c2.js 404 in 849ms
+ GET /static/chunks/100-3130491e99a3056d.js 404 in 885ms
+ GET /static/chunks/app/page-3d8d5992a9130d86.js 404 in 879ms
+ GET /favicon.ico 200 in 800ms
+ GET / 200 in 374ms
+ GET /static/chunks/617-d7ff0fbe11f30508.js 404 in 1201ms
+ GET /static/chunks/814-39fa570c4d3cfee2.js 404 in 1226ms
+ GET /static/chunks/155-9a1aacf241e52bda.js 404 in 1282ms
+ GET /static/chunks/596-57226d937b7e876a.js 404 in 1254ms
+ GET /static/chunks/650-521ea7322c8226ae.js 404 in 1251ms
+ GET /static/chunks/111-f9130f2f4d59c662.js 404 in 1267ms
+ GET /static/chunks/app/layout-37aaaa13535613c2.js 404 in 800ms
+ GET /static/chunks/100-3130491e99a3056d.js 404 in 812ms
+ GET /static/chunks/app/page-3d8d5992a9130d86.js 404 in 840ms
+ GET / 200 in 618ms
+ GET /static/chunks/155-9a1aacf241e52bda.js 404 in 2526ms
+ GET /static/chunks/111-f9130f2f4d59c662.js 404 in 2480ms
+ GET /static/chunks/617-d7ff0fbe11f30508.js 404 in 2576ms
+ GET /static/chunks/650-521ea7322c8226ae.js 404 in 2613ms
+ GET /static/chunks/814-39fa570c4d3cfee2.js 404 in 2625ms
+ GET /static/chunks/596-57226d937b7e876a.js 404 in 2651ms
+ GET /static/chunks/100-3130491e99a3056d.js 404 in 1048ms
+ GET /static/chunks/app/layout-37aaaa13535613c2.js 404 in 1118ms
+ GET /static/chunks/app/page-3d8d5992a9130d86.js 404 in 1084ms
+ GET / 200 in 782ms
+ GET /static/chunks/111-f9130f2f4d59c662.js 404 in 1618ms
+ GET /static/chunks/617-d7ff0fbe11f30508.js 404 in 1654ms
+ GET /static/chunks/596-57226d937b7e876a.js 404 in 1666ms
+ GET /static/chunks/814-39fa570c4d3cfee2.js 404 in 1763ms
+ GET /static/chunks/155-9a1aacf241e52bda.js 404 in 1825ms
+ GET /static/chunks/650-521ea7322c8226ae.js 404 in 1767ms
+ ✓ Compiled in 43.8s
