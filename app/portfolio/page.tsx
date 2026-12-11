@@ -41,7 +41,7 @@ const CATEGORIES: { key: 'all' | TokenCategory; label: string }[] = [
 ];
 
 export default function PortfolioPage() {
-  const { visibleTokens, portfolio, settings, updateSettings, isLoadingPortfolio } = usePortfolio();
+  const { visibleTokens, portfolio, settings, updateSettings, isLoadingPortfolio, mask } = usePortfolio();
 
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<'all' | TokenCategory>('all');
@@ -179,7 +179,7 @@ export default function PortfolioPage() {
           <div className="text-xs text-slate-400 tabular-nums">
             Showing <span className="text-white font-semibold">{rows.length}</span> assets • Total{' '}
             <span className="text-white font-semibold">
-              {formatCurrency(totalFilteredUsd, settings.currency, ethPrice)}
+              {mask(formatCurrency(totalFilteredUsd, settings.currency, ethPrice))}
             </span>
           </div>
         </div>
@@ -287,12 +287,12 @@ export default function PortfolioPage() {
                       {token.priceUsd > 0 ? formatPercent(token.change24h) : '—'}
                     </td>
                     <td className="py-3.5 px-4 text-right tabular-nums text-slate-200">
-                      {formatTokenAmount(token.balance)}
+                      {mask(formatTokenAmount(token.balance))}
                     </td>
                     <td className="py-3.5 px-4 text-right tabular-nums font-semibold text-white">
                       {SUPPORTED_CHAINS[token.chain].isTestnet
                         ? 'Testnet'
-                        : formatCurrency(token.valueUsd, settings.currency, ethPrice)}
+                        : mask(formatCurrency(token.valueUsd, settings.currency, ethPrice))}
                     </td>
                     <td className="py-3.5 px-4 text-right tabular-nums">
                       <div className="flex items-center justify-end gap-2">
@@ -303,7 +303,7 @@ export default function PortfolioPage() {
                           />
                         </div>
                         <span className="text-xs text-slate-300 w-11 text-right">
-                          {token.weightPct.toFixed(1)}%
+                          {mask(`${token.weightPct.toFixed(1)}%`)}
                         </span>
                       </div>
                     </td>
@@ -340,13 +340,13 @@ export default function PortfolioPage() {
                   <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
                     <div className="text-[11px] text-slate-400">Holdings Balance</div>
                     <div className="text-base font-bold tabular-nums text-white mt-0.5">
-                      {formatTokenAmount(selectedToken.balance)} {selectedToken.symbol}
+                      {mask(formatTokenAmount(selectedToken.balance))} {selectedToken.symbol}
                     </div>
                   </div>
                   <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
                     <div className="text-[11px] text-slate-400">Position Value</div>
                     <div className="text-base font-bold tabular-nums text-white mt-0.5">
-                      {formatCurrency(selectedToken.valueUsd, settings.currency, ethPrice)}
+                      {mask(formatCurrency(selectedToken.valueUsd, settings.currency, ethPrice))}
                     </div>
                   </div>
                   <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
@@ -360,7 +360,7 @@ export default function PortfolioPage() {
                   <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
                     <div className="text-[11px] text-slate-400">Portfolio Weight</div>
                     <div className="text-sm font-semibold tabular-nums text-blue-300 mt-0.5">
-                      {selectedToken.weightPct.toFixed(2)}%
+                      {mask(`${selectedToken.weightPct.toFixed(2)}%`)}
                     </div>
                   </div>
                 </div>

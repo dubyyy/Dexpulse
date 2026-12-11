@@ -30,8 +30,14 @@ import type {
 
 export type WalletMode = 'connected' | 'watch' | 'demo';
 
+export const MASKED_VALUE = 'xxxxxxx';
+
 interface PortfolioContextValue {
   mode: WalletMode;
+  /** True until a wallet is connected or watched: holdings values are hidden. */
+  hideValues: boolean;
+  /** Returns the formatted value, or the mask while hideValues is true. */
+  mask: (formatted: string) => string;
   activeAddress: string;
   connectedAddress?: string;
   isConnected: boolean;
@@ -349,8 +355,16 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     setMode(isConnected && connectedAddress ? 'connected' : 'demo');
   }, [isConnected, connectedAddress]);
 
+  const hideValues = mode === 'demo';
+  const mask = useCallback(
+    (formatted: string) => (hideValues ? MASKED_VALUE : formatted),
+    [hideValues]
+  );
+
   const value: PortfolioContextValue = {
     mode,
+    hideValues,
+    mask,
     activeAddress,
     connectedAddress,
     isConnected,

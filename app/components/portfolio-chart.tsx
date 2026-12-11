@@ -19,7 +19,7 @@ import { usePortfolio } from '@/app/context/portfolio-context';
 const TIMEFRAMES: Timeframe[] = ['1H', '24H', '7D', '1M', '1Y'];
 
 export function PortfolioChart({ baseValueUsd }: { baseValueUsd: number }) {
-  const { timeframe, setTimeframe, settings, portfolio } = usePortfolio();
+  const { timeframe, setTimeframe, settings, portfolio, mask } = usePortfolio();
   const [points, setPoints] = useState<ChartPoint[]>(() =>
     generatePortfolioChart(baseValueUsd, timeframe)
   );
@@ -73,7 +73,7 @@ export function PortfolioChart({ baseValueUsd }: { baseValueUsd: number }) {
           <div className="text-xs font-medium text-slate-400">Portfolio Performance</div>
           <div className="flex items-baseline gap-2.5 mt-1">
             <span className="text-2xl font-bold tabular-nums text-white">
-              {formatCurrency(baseValueUsd, settings.currency, ethPrice)}
+              {mask(formatCurrency(baseValueUsd, settings.currency, ethPrice))}
             </span>
             <span
               className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${
@@ -87,7 +87,7 @@ export function PortfolioChart({ baseValueUsd }: { baseValueUsd: number }) {
               ) : (
                 <TrendingDown className="w-3 h-3" />
               )}
-              {formatPercent(deltaPct)} ({timeframe})
+              {mask(formatPercent(deltaPct))} ({timeframe})
             </span>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function PortfolioChart({ baseValueUsd }: { baseValueUsd: number }) {
               tickLine={false}
               width={64}
               tickFormatter={(v: number) =>
-                v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${v.toFixed(0)}`
+                mask(v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${v.toFixed(0)}`)
               }
             />
             <Tooltip
@@ -159,7 +159,7 @@ export function PortfolioChart({ baseValueUsd }: { baseValueUsd: number }) {
                 color: '#f8fafc',
               }}
               formatter={(value: number, name: string) => [
-                formatCurrency(Number(value), settings.currency, ethPrice),
+                mask(formatCurrency(Number(value), settings.currency, ethPrice)),
                 name === 'ethBenchmarkUsd' ? 'ETH Benchmark' : 'Portfolio',
               ]}
             />

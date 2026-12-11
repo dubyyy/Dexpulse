@@ -35,6 +35,7 @@ export default function OverviewPage() {
     lpPositions,
     settings,
     isLoadingPortfolio,
+    mask,
   } = usePortfolio();
 
   const ethPrice = useMemo(() => {
@@ -113,23 +114,23 @@ export default function OverviewPage() {
             {isLoadingPortfolio ? (
               <Skeleton className="h-8 w-36" />
             ) : (
-              formatCurrency(filteredStats.totalValueUsd, settings.currency, ethPrice)
+              mask(formatCurrency(filteredStats.totalValueUsd, settings.currency, ethPrice))
             )}
           </div>
           <div className="mt-2 flex items-center gap-1.5 text-xs">
             {filteredStats.change24hUsd >= 0 ? (
               <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
                 <TrendingUp className="w-3.5 h-3.5" />
-                {formatPercent(filteredStats.change24hPct)}
+                {mask(formatPercent(filteredStats.change24hPct))}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-red-400 font-medium">
                 <TrendingDown className="w-3.5 h-3.5" />
-                {formatPercent(filteredStats.change24hPct)}
+                {mask(formatPercent(filteredStats.change24hPct))}
               </span>
             )}
             <span className="text-slate-500">
-              ({formatCurrency(Math.abs(filteredStats.change24hUsd), settings.currency, ethPrice)} 24h)
+              ({mask(formatCurrency(Math.abs(filteredStats.change24hUsd), settings.currency, ethPrice))} 24h)
             </span>
           </div>
         </div>
@@ -140,13 +141,13 @@ export default function OverviewPage() {
             <Coins className="w-4 h-4 text-cyan-400" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-white">
-            {formatTokenAmount(filteredStats.nativeEthBalance)}{' '}
+            {mask(formatTokenAmount(filteredStats.nativeEthBalance))}{' '}
             <span className="text-sm font-semibold text-slate-400">
               {selectedChain !== 'all' ? SUPPORTED_CHAINS[selectedChain].symbol : 'ETH'}
             </span>
           </div>
           <div className="mt-2 text-xs text-slate-400 tabular-nums">
-            ≈ {formatCurrency(filteredStats.nativeEthValueUsd, settings.currency, ethPrice)}
+            ≈ {mask(formatCurrency(filteredStats.nativeEthValueUsd, settings.currency, ethPrice))}
           </div>
         </div>
 
@@ -170,10 +171,10 @@ export default function OverviewPage() {
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-white">
-            {formatCurrency(filteredStats.stablecoinValueUsd, settings.currency, ethPrice)}
+            {mask(formatCurrency(filteredStats.stablecoinValueUsd, settings.currency, ethPrice))}
           </div>
           <div className="mt-2 text-xs text-slate-400 tabular-nums">
-            {filteredStats.stablecoinPct.toFixed(1)}% dry powder ratio
+            {mask(`${filteredStats.stablecoinPct.toFixed(1)}%`)} dry powder ratio
           </div>
         </div>
       </div>
@@ -230,13 +231,13 @@ export default function OverviewPage() {
                         <ChainBadge chain={token.chain} />
                       </div>
                       <div className="text-xs text-slate-400 truncate">
-                        {formatTokenAmount(token.balance)} {token.symbol}
+                        {mask(formatTokenAmount(token.balance))} {token.symbol}
                       </div>
                     </div>
                   </div>
                   <div className="text-right tabular-nums shrink-0">
                     <div className="text-sm font-semibold text-white">
-                      {formatCurrency(token.valueUsd, settings.currency, ethPrice)}
+                      {mask(formatCurrency(token.valueUsd, settings.currency, ethPrice))}
                     </div>
                     <div
                       className={`text-xs ${
@@ -274,13 +275,13 @@ export default function OverviewPage() {
               <div>
                 <div className="text-[11px] text-slate-400">LP Liquidity</div>
                 <div className="text-base font-bold tabular-nums text-white mt-0.5">
-                  {formatCurrency(lpSummary.totalLiquidity, settings.currency, ethPrice)}
+                  {mask(formatCurrency(lpSummary.totalLiquidity, settings.currency, ethPrice))}
                 </div>
               </div>
               <div>
                 <div className="text-[11px] text-slate-400">Unclaimed Fees</div>
                 <div className="text-base font-bold tabular-nums text-emerald-400 mt-0.5">
-                  {formatCurrency(lpSummary.unclaimedFees, settings.currency, ethPrice)}
+                  {mask(formatCurrency(lpSummary.unclaimedFees, settings.currency, ethPrice))}
                 </div>
               </div>
               <div>
@@ -354,11 +355,11 @@ export default function OverviewPage() {
                     </div>
                     <div className="text-right text-xs tabular-nums shrink-0">
                       <div className="font-medium text-slate-200">
-                        {formatTokenAmount(act.amount)}
+                        {mask(formatTokenAmount(act.amount))}
                       </div>
                       {act.valueUsd !== undefined && (
                         <div className="text-[11px] text-slate-500">
-                          {formatCurrency(act.valueUsd, settings.currency, ethPrice)}
+                          {mask(formatCurrency(act.valueUsd, settings.currency, ethPrice))}
                         </div>
                       )}
                     </div>

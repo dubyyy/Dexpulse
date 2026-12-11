@@ -25,7 +25,7 @@ import { usePortfolio } from '@/app/context/portfolio-context';
 import { ChainBadge } from '@/app/components/token-avatar';
 
 export default function DefiPage() {
-  const { lpPositions, addLpPosition, removeLpPosition, settings, portfolio } = usePortfolio();
+  const { lpPositions, addLpPosition, removeLpPosition, settings, portfolio, mask } = usePortfolio();
 
   const [pools, setPools] = useState<DexPool[]>(FALLBACK_DEX_POOLS);
   const [poolSearch, setPoolSearch] = useState('');
@@ -163,7 +163,7 @@ export default function DefiPage() {
             <Layers className="w-4 h-4 text-blue-400" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-white">
-            {formatCurrency(summary.totalLiquidity, settings.currency, ethPrice)}
+            {mask(formatCurrency(summary.totalLiquidity, settings.currency, ethPrice))}
           </div>
           <div className="mt-1.5 text-xs text-slate-400">
             {summary.inRangeCount} of {lpPositions.length} positions in range
@@ -176,7 +176,7 @@ export default function DefiPage() {
             <Coins className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-emerald-400">
-            {formatCurrency(summary.totalFees, settings.currency, ethPrice)}
+            {mask(formatCurrency(summary.totalFees, settings.currency, ethPrice))}
           </div>
           <div className="mt-1.5 text-xs text-slate-400">Ready to harvest on-chain</div>
         </div>
@@ -203,7 +203,7 @@ export default function DefiPage() {
             }`}
           >
             {summary.totalPnl >= 0 ? '+' : ''}
-            {formatCurrency(summary.totalPnl, settings.currency, ethPrice)}
+            {mask(formatCurrency(summary.totalPnl, settings.currency, ethPrice))}
           </div>
           <div className="mt-1.5 text-xs text-slate-400">Fees minus impermanent loss</div>
         </div>
@@ -283,13 +283,13 @@ export default function DefiPage() {
                       <div>
                         <div className="text-slate-400">Liquidity</div>
                         <div className="font-semibold text-white mt-0.5">
-                          {formatCurrency(pos.liquidityUsd, settings.currency, ethPrice)}
+                          {mask(formatCurrency(pos.liquidityUsd, settings.currency, ethPrice))}
                         </div>
                       </div>
                       <div>
                         <div className="text-slate-400">Unclaimed Fees</div>
                         <div className="font-semibold text-emerald-400 mt-0.5">
-                          {formatCurrency(pos.unclaimedFeesUsd, settings.currency, ethPrice)}
+                          {mask(formatCurrency(pos.unclaimedFeesUsd, settings.currency, ethPrice))}
                         </div>
                       </div>
                       <div>
@@ -306,7 +306,7 @@ export default function DefiPage() {
                           }`}
                         >
                           {pos.pnlUsd >= 0 ? '+' : ''}
-                          {formatCurrency(pos.pnlUsd, settings.currency, ethPrice)}
+                          {mask(formatCurrency(pos.pnlUsd, settings.currency, ethPrice))}
                         </div>
                       </div>
                     </div>

@@ -17,7 +17,7 @@ export function AllocationChart({
   chainBreakdown: ChainBreakdown[];
   ethPrice: number;
 }) {
-  const { settings } = usePortfolio();
+  const { settings, mask } = usePortfolio();
   const [view, setView] = useState<'tokens' | 'chains'>('tokens');
 
   const data = useMemo(() => {
@@ -116,7 +116,7 @@ export function AllocationChart({
                     color: '#f8fafc',
                   }}
                   formatter={(value: number) =>
-                    formatCurrency(Number(value), settings.currency, ethPrice)
+                    mask(formatCurrency(Number(value), settings.currency, ethPrice))
                   }
                 />
               </PieChart>
@@ -135,10 +135,10 @@ export function AllocationChart({
                 </div>
                 <div className="flex items-center gap-3 tabular-nums">
                   <span className="text-slate-400">
-                    {formatCurrency(item.value, settings.currency, ethPrice)}
+                    {mask(formatCurrency(item.value, settings.currency, ethPrice))}
                   </span>
                   <span className="text-slate-200 font-semibold w-12 text-right">
-                    {item.pct.toFixed(1)}%
+                    {mask(`${item.pct.toFixed(1)}%`)}
                   </span>
                 </div>
               </div>

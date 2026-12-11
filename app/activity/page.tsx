@@ -28,7 +28,7 @@ const TYPE_FILTERS: { key: 'all' | ActivityType; label: string }[] = [
 ];
 
 export default function ActivityPage() {
-  const { activities, selectedChain, isLoadingActivities, settings, portfolio } = usePortfolio();
+  const { activities, selectedChain, isLoadingActivities, settings, portfolio, mask } = usePortfolio();
   const [typeFilter, setTypeFilter] = useState<'all' | ActivityType>('all');
   const [search, setSearch] = useState('');
 
@@ -146,11 +146,11 @@ export default function ActivityPage() {
                     </td>
                     <td className="py-3.5 px-4 text-right tabular-nums">
                       <div className="font-semibold text-white">
-                        {formatTokenAmount(act.amount)}
+                        {mask(formatTokenAmount(act.amount))}
                       </div>
                       {act.valueUsd !== undefined && (
                         <div className="text-[11px] text-slate-400">
-                          {formatCurrency(act.valueUsd, settings.currency, ethPrice)}
+                          {mask(formatCurrency(act.valueUsd, settings.currency, ethPrice))}
                         </div>
                       )}
                     </td>
